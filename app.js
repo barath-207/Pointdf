@@ -112,7 +112,7 @@ const imageInput=document.getElementById('imageInput');document.getElementById('
 imageInput.addEventListener('change',()=>{const f=imageInput.files[0];if(!f)return;const img=document.createElement('img');img.src=URL.createObjectURL(f);img.className='extra-img';img.addEventListener('load',()=>URL.revokeObjectURL(img.src));document.getElementById('extraLayer').appendChild(img);imageInput.value='';});
 document.getElementById('addText').addEventListener('click',()=>{const el=document.createElement('div');el.className='extra-text';el.contentEditable='true';el.textContent='Type a note…';document.getElementById('extraLayer').appendChild(el);el.focus();const range=document.createRange();range.selectNodeContents(el);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);});
 new ResizeObserver(fitCanvas).observe(canvas.parentElement);
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 renderTabs();fitCanvas();setZoom(1);updateIndicator();
 
 // Cross-application launch receiver: incoming URLs are consumed from localhost.
