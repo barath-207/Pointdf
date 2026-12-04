@@ -1,6 +1,6 @@
 # Pointdf
 
-A localhost PDF viewer and handwritten study canvas based on the supplied Arena AI prototype. PDF.js is bundled locally, so no npm or pip dependencies are needed.
+A localhost PDF viewer and handwritten study canvas based on the supplied Arena AI prototype. It uses Python's standard library for the local server, and pinned PDF.js/Google Fonts CDN assets in the browser.
 
 ## Run
 
@@ -48,6 +48,6 @@ curl -X POST http://127.0.0.1:8000/api/open \
 
 **Important:** Pointdf must be running before clicking an external link. Both the launch receiver and PDF proxy are restricted to `resource.cdn.icai.org`, rather than exposing a general-purpose proxy on localhost.
 
-## PDF.js
+## Dependencies
 
-The bundled `vendor/pdf.min.js` and `vendor/pdf.worker.min.js` are PDF.js 3.11.174 and retain Mozilla's Apache 2.0 license notices.
+The local server uses only Python's standard library. The browser loads PDF.js 3.11.174 and the handwriting fonts from version-pinned/public CDN endpoints, so an internet connection is needed to initialise the viewer and retrieve remote PDFs.
