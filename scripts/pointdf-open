@@ -1,21 +1,32 @@
 #!/usr/bin/env python3
-"""Forward a PDF URL to the running Pointdf viewer."""
-import json, sys, urllib.parse, urllib.request
+"""Forward a PDF URL (or pointdf:// URL) to the running Pointdf viewer."""
+import json
+import sys
+import urllib.parse
+import urllib.request
 
 if len(sys.argv) < 2:
-    raise SystemExit("Usage: pointdf-open <PDF URL or pointdf:// URL>")
+    raise SystemExit("Usage: pointdf-open <ICAI PDF URL or pointdf:// URL>")
+
 raw = sys.argv[1]
 if raw.startswith("pointdf://"):
-    query = urllib.parse.parse_qs(urllib.parse.urlsplit(raw).query)
-    raw = (query.get("url") or [""])[0]
+    parts = urllib.parse.urlsplit(raw)
+    values = urllib.parse.parse_qs(parts.query, keep_blank_values=True)
+    raw = (values.get("url") or [""])[0]
+
+if not raw:
+    raise SystemExit("The pointdf:// link did not contain a url parameter.")
+
 request = urllib.request.Request(
     "http://127.0.0.1:8000/api/open",
-    data=json.dumps({"url": raw}).encode(),
+    data=json.dumps({"url": raw}).encode("utf-8"),
     headers={"Content-Type": "application/json"},
     method="POST",
 )
 try:
     with urllib.request.urlopen(request, timeout=4) as response:
-        print(response.read().decode())
+        print(response.read().decode("utf-8"))
 except Exception as exc:
-    raise SystemExit(f"Cannot reach Pointdf at localhost:8000. Start ./start.sh first. ({exc})")
+    raise SystemExit(
+        f"Cannot reach Pointdf at localhost:8000. Start Pointdf with ./start.sh first. ({exc})"
+    )
