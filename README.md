@@ -27,7 +27,7 @@ Install the Linux URL scheme handler once:
 Then another app can open:
 
 ```text
-pointdf://open?url=https%3A%2F%2Fresource.cdn.icai.org%2F12345file.pdf%23page%3D40
+pointdf://open?url=https%3A%2F%2Fresource.cdn.icai.org%2F12345file.pdf%23page%3D40%26zoom%3D125%2C0%2C300
 ```
 
 The OS dispatches that URL to `~/.local/bin/pointdf-open`, which forwards it to the running Pointdf process at localhost. The viewer receives the request and loads the PDF in its own PDF panel. Page and zoom fragments are honoured by PDF.js.
