@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pointdf</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header class="app-bar">
+<div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#2a2110" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"></path><path d="M8.5 6.5 12 3l3.5 3.5"></path><path d="M5 14c0 4 3 7 7 7s7-3 7-7"></path></svg></div><span class="brand-name">Pointdf</span></div>
+<div class="app-tools">
+<button class="app-tool active" data-canvas-tool="pen" title="Pen"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20l-5 1 1-5L17 3z"></path><path d="M14.5 5.5l4 4"></path></svg></button>
+<button class="app-tool" title="Cards"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="4" width="12" height="14" rx="2"></rect><path d="M16 20H6a2 2 0 0 1-2-2V8"></path></svg></button>
+<button class="app-tool" title="Labels"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4 7 20M17 4l-2 16M5 9h15M4 15h15"></path></svg></button>
+<button class="app-tool" title="Grid"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg></button>
+<button class="app-tool" title="Layout"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M12 5v14"></path></svg></button>
+<button class="app-tool" title="Scan"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+</div>
+<div class="app-right">
+<button class="icon-btn" data-action="undo" title="Undo">↶</button>
+<button class="icon-btn" data-action="redo" title="Redo">↷</button>
+</div>
+</header>
+<main class="workspace">
+<section class="pdf-panel">
+<div class="panel-head">
+<button class="file-info" id="openBtn" title="Open PDF from link">▤ <span class="file-name" id="fileName">Open a PDF link</span></button>
+<div class="page-indicator"><span id="pageNum">1</span> / <span id="pageTotal">1</span></div><div class="head-spacer"></div>
+<button class="icon-btn" id="toggleRail" title="Toggle thumbnails">◧</button>
+</div>
+<div class="open-bar hidden" id="openBar">
+<input id="pdfUrlInput" type="text" placeholder="Paste ICAI PDF URL, e.g. https://resource.cdn.icai.org/...pdf#page=40" spellcheck="false">
+<button class="open-go" id="pdfUrlOpen">Open</button><button class="open-ghost" id="openLocal">Browse…</button>
+<button class="icon-btn" id="closeOpenBar" title="Close">×</button>
+</div>
+<div class="pdf-body">
+<aside class="thumb-rail"><button class="rail-collapse" title="Collapse">⌄</button></aside>
+<div class="pdf-viewport"><div class="pdf-page" id="pdfPage">
+<div class="pdf-live hidden" id="pdfLive"><canvas id="pdfCanvas"></canvas><div class="link-layer" id="linkLayer"></div></div>
+<div class="pdf-error hidden" id="pdfError"></div>
+<div class="empty-pdf" id="emptyPdf"><div class="empty-icon">▤</div><h2>Open a PDF to begin</h2><p>Paste an ICAI PDF link or open a local file.</p><button class="open-go" id="emptyOpen">Open PDF</button></div>
+</div></div>
+</div>
+<div class="pdf-foot"><div class="zoom-controls"><button class="zoom-btn" id="zoomOut">−</button><span class="zoom-label" id="zoomLabel">100%</span><button class="zoom-btn" id="zoomIn">+</button></div><div class="view-modes"><button class="view-btn active" title="Page view">▣</button><button class="view-btn" title="Fit width">↔</button></div></div>
+</section>
+<section class="canvas-panel">
+<div class="panel-head canvas-head"><div class="canvas-tabs" id="canvasTabs"><button class="add-tab" id="addTab" title="New canvas">+</button></div><div class="head-spacer"></div><div class="canvas-actions"><button class="icon-btn" id="focusCanvas" title="Focus canvas">⛶</button><button class="icon-btn" id="addImage" title="Add image">▧</button><button class="icon-btn" id="addText" title="Add text">T</button></div></div>
+<div class="canvas-area"><div class="paper"><canvas id="drawCanvas"></canvas><div class="notes-layer" id="notesLayer"><div class="notes-col"><div class="note-section"><div class="note-h"><span class="circled">1</span><span class="note-h-text">Study notes</span></div><p class="kv"><span class="k">Your handwritten notes appear here</span></p></div></div><div class="cards-col"><div class="key-idea"><em>Tip:</em><br>Use the PDF pane on the left and write on this canvas.</div></div></div><div class="extra-layer" id="extraLayer"></div></div><div class="draw-toolbar">
+<div class="tb-group">
+<button class="tool-btn" data-tool="pen" title="Pen">✎</button><button class="tool-btn active" data-tool="highlighter" title="Highlighter">▰</button><button class="tool-btn" data-tool="marker" title="Marker">🖉</button><button class="tool-btn" data-tool="eraser" title="Eraser">⌫</button>
+</div><div class="tb-divider"></div><div class="tb-group">
+<button class="swatch active" data-color="#eeb13c" style="background:#eeb13c" title="Amber"></button><button class="swatch" data-color="#e76f51" style="background:#e76f51" title="Coral"></button><button class="swatch" data-color="#3977b8" style="background:#3977b8" title="Blue"></button><button class="swatch" data-color="#34866b" style="background:#34866b" title="Green"></button><button class="swatch" data-color="#343434" style="background:#343434" title="Black"></button>
+</div><div class="tb-divider"></div><div class="tb-group"><button class="tool-btn" id="clearStrokes" title="Clear strokes">⌫</button></div>
+</div></div>
+</section>
+</main>
+</div>
+<input type="file" id="imageInput" accept="image/*" hidden><input type="file" id="pdfFileInput" accept="application/pdf" hidden>
+<script src="vendor/pdf.min.js"></script><script src="app.js"></script>
+</body></html>
