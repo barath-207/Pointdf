@@ -1,3 +1,53 @@
 # Pointdf
 
-Initialising repository; implementation files will follow.
+A localhost PDF viewer and handwritten study canvas based on the supplied Arena AI prototype. PDF.js is bundled locally, so no npm or pip dependencies are needed.
+
+## Run
+
+```bash
+./start.sh
+```
+
+This starts Pointdf at `http://127.0.0.1:8000` and opens the viewer. Requires Python 3.
+
+## Open an ICAI PDF from another application
+
+A normal URL with a page fragment is supported:
+
+```text
+https://resource.cdn.icai.org/12345file.pdf#page=40&zoom=125,0,300
+```
+
+Install the Linux URL scheme handler once:
+
+```bash
+./install-desktop-handler.sh
+```
+
+Then another app can open:
+
+```text
+pointdf://open?url=https%3A%2F%2Fresource.cdn.icai.org%2F12345file.pdf%23page%3D40
+```
+
+The OS dispatches that URL to `~/.local/bin/pointdf-open`, which forwards it to the running Pointdf process at localhost. The viewer receives the request and loads the PDF in its own PDF panel. Page and zoom fragments are honoured by PDF.js.
+
+If your application can run a command, use:
+
+```bash
+~/.local/bin/pointdf-open 'https://resource.cdn.icai.org/12345file.pdf#page=40'
+```
+
+Or send a local request directly:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/open \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://resource.cdn.icai.org/12345file.pdf#page=40"}'
+```
+
+**Important:** Pointdf must be running before clicking an external link. Both the launch receiver and PDF proxy are restricted to `resource.cdn.icai.org`, rather than exposing a general-purpose proxy on localhost.
+
+## PDF.js
+
+The bundled `vendor/pdf.min.js` and `vendor/pdf.worker.min.js` are PDF.js 3.11.174 and retain Mozilla's Apache 2.0 license notices.
